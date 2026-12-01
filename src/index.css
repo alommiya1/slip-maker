@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', 'Noto Sans Bengali', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle checkerboard for transparent / canvas stage */
+.stage-checkerboard {
+  background-color: #eceef2;
+  background-image:
+    linear-gradient(45deg, #e2e5eb 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e5eb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e5eb 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e5eb 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.dark .stage-checkerboard {
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(45deg, #1e293b 25%, transparent 25%),
+    linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1e293b 75%),
+    linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+}
+
+/* Print Engine Styles */
+#print-root {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #app-shell {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+  }
+
+  .print-sheet {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-roster-page {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .pos-print-page {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .pos-print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

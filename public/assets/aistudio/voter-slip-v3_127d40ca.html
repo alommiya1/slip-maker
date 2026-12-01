@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভোটার স্লিপ স্টুডিও</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg:#f3f4f9;--card:#fff;--tx:#1b1c2e;--mut:#6b6e88;--pri:#4338ca;--bd:#dfe0ec;--ok:#0f9d58;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12131d;--card:#1c1e2f;--tx:#e8e9f6;--mut:#9a9db9;--pri:#8b93fb;--bd:#33354c}}
+:root[data-theme="dark"]{--bg:#12131d;--card:#1c1e2f;--tx:#e8e9f6;--mut:#9a9db9;--pri:#8b93fb;--bd:#33354c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans Bengali',system-ui,sans-serif;font-size:13px}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:11px 18px;display:flex;align-items:center;gap:10px}
+header b{font-size:17px;color:var(--pri)}header span{color:var(--mut);font-size:12px}
+.app{display:flex;gap:14px;padding:14px;align-items:flex-start;flex-wrap:wrap}
+aside{width:340px;max-width:100%}
+main{flex:1;min-width:320px;display:flex;flex-direction:column;gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.c h3{margin:0 0 8px;font-size:13px}
+.tabs{display:flex;border-bottom:1px solid var(--bd);margin:-12px -12px 12px;overflow-x:auto}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:11px 6px;font:inherit;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--pri);border-color:var(--pri)}
+.tab{display:none}.tab.on{display:block}
+label{display:block;font-size:11px;font-weight:600;color:var(--mut);margin:9px 0 3px}
+input[type=text],input[type=number],textarea{width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:var(--tx);font:inherit;margin-bottom:3px;resize:none}
+input[type=file]{width:100%;font-size:12px;color:var(--tx)}
+input[type=range]{width:100%}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.seg{display:flex;gap:3px;background:var(--bg);padding:3px;border-radius:8px}
+.seg button{flex:1;border:0;padding:6px 4px;border-radius:6px;background:transparent;color:var(--tx);cursor:pointer;font:inherit;font-size:12px}
+.seg button.on{background:var(--card);color:var(--pri);font-weight:800;box-shadow:0 1px 3px #0002}
+.btn{border:0;background:var(--pri);color:#fff;padding:9px 12px;border-radius:9px;font:inherit;font-weight:800;cursor:pointer}
+.btn.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd);font-weight:600}
+.btn.ok{background:var(--ok)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:11px;color:var(--mut);font-weight:400}
+#st{font-size:12px;color:var(--mut);margin-top:6px}
+#tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tpls button{border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);padding:6px;cursor:pointer;font:inherit;font-size:11px;font-weight:600}
+#tpls button.on{border-color:var(--pri)}
+.th{position:relative;width:100%;background:#fff;border:1px solid #888;margin-bottom:4px}
+.th b{position:absolute;opacity:.85}
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.lay label{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--tx);font-weight:400;margin:2px 0}
+.insp{background:var(--bg);border-radius:8px;padding:8px;margin-top:8px}
+.stagewrap{overflow-x:auto;padding:12px;background:repeating-conic-gradient(var(--bg) 0 25%,transparent 0 50%) 0 0/16px 16px;border-radius:10px}
+#stage{margin:0 auto;box-shadow:0 4px 18px #0003;background:#fff}
+.slip{position:relative;background:#fff;color:#000;border:2px solid var(--ac);overflow:hidden;font-family:'Noto Sans Bengali',sans-serif}
+.el{position:absolute;overflow:hidden}
+.el img{width:100%;height:100%;display:block}
+.el.circ{border-radius:50%;border:calc(var(--u)*.5) solid var(--ac)}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:#e9eaf2;color:#8a8da8;font-size:12px}
+#stage .el{outline:1px dashed #6366f1;cursor:move;touch-action:none}
+#stage .el.sel{outline:2px solid #6366f1}
+#stage .rz{position:absolute;right:0;bottom:0;width:13px;height:13px;background:#6366f1;cursor:nwse-resize}
+.cap .el{outline:none!important}.cap .rz{display:none}
+.tx{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;line-height:1.25}
+.tx.sm{font-weight:400}
+.pillb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1.5px solid #000;border-radius:99px;font-weight:600}
+.badge{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e5e5e5;border:1.5px solid #000;font-weight:800;text-align:center;line-height:1.1}
+.nm{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.1}
+.nm.bar{background:var(--ac);color:#fff}.nm.plain{color:var(--ac)}
+.slg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid #000;border-radius:calc(var(--u)*2.5);font-weight:800;line-height:1.2}
+.info{width:100%;height:100%;border:2px solid var(--ac);background:#fff;padding:calc(var(--u)*1.2);line-height:1.35;overflow:hidden}
+.info .h{font-weight:800;border-bottom:1.5px solid var(--ac);margin-bottom:calc(var(--u)*.6);padding-bottom:calc(var(--u)*.6)}
+.info b{font-weight:800}
+.info.rows{border:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
+.pill{background:#e5e5e5;border:1.5px solid #000;border-radius:99px;text-align:center;font-weight:800;padding:0 calc(var(--u)*3);align-self:center}
+.rw{flex:1;display:flex;align-items:stretch}
+.rw span{flex:0 0 34%;background:var(--ac);color:#fff;font-weight:800;padding:0 calc(var(--u)*1.2);display:flex;align-items:center}
+.rw em{flex:1;font-style:normal;background:linear-gradient(90deg,#fff,#c4c4c4);padding:0 calc(var(--u)*1.2);display:flex;align-items:center}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav input[type=range]{flex:1;min-width:140px}
+.res{max-height:170px;overflow:auto;margin-top:6px;border:1px solid var(--bd);border-radius:8px}
+.res div{padding:7px 10px;border-bottom:1px solid var(--bd);cursor:pointer;font-size:12px}
+.res div:hover{background:var(--bg)}
+#prt{display:none}
+.sheet{background:#fff;display:grid;gap:3mm;padding:6mm;width:var(--w);height:var(--h);grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);page-break-after:always;overflow:hidden}
+@media print{body{background:#fff}header,.app{display:none}#prt{display:block}}
+</style>
+<style id="pg"></style>
+</head>
+<body>
+<header><b>🗳️ ভোটার স্লিপ স্টুডিও</b><span>৮টি টেমপ্লেট · ড্র্যাগ-ড্রপ · সার্চ · ডাউনলোড</span></header>
+<div class="app">
+<aside><div class="c">
+ <div class="tabs" id="tabs"><button class="on" data-t="t1">টেমপ্লেট</button><button data-t="t2">লেখা</button><button data-t="t3">ডিজাইন</button><button data-t="t4">ভোটার</button><button data-t="t5">পেজ</button></div>
+ <div class="tab on" id="t1"><div id="tpls"></div>
+  <div class="row" style="margin-top:10px"><button class="btn g" id="save">💾 লেআউট সেভ</button><button class="btn g" id="reset">↺ রিসেট</button></div></div>
+ <div class="tab" id="t2"><div id="txtf"></div><div class="hint">নতুন লাইনের জন্য Enter চাপুন</div></div>
+ <div class="tab" id="t3">
+  <label>প্রার্থীর ছবি</label><input type="file" id="fPhoto" accept="image/*">
+  <label>মার্কা / প্রতীক</label><input type="file" id="fSym" accept="image/*">
+  <label>নামের ইমেজ (ঐচ্ছিক, লেখার বদলে)</label><input type="file" id="fName" accept="image/*">
+  <div class="row"><div><label>ছবির আকার</label><div class="seg" id="shSeg"><button data-v="rect">চৌকো</button><button data-v="circle">গোল</button></div></div><div><label>নামের স্টাইল</label><div class="seg" id="nsSeg"><button data-v="bar">ব্যার</button><button data-v="plain">সাদা</button></div></div></div>
+  <label>ভোটার তথ্যের স্টাইল</label><div class="seg" id="isSeg"><button data-v="lines">লাইন</button><button data-v="rows">টেবিল</button></div>
+  <label>থিম রঙ</label><input type="color" id="ac" style="width:100%;height:30px;border:0;background:none">
+  <label>উপাদান (টিক = দেখাবে)</label><div class="lay" id="layers"></div>
+  <div class="insp"><b id="selNm">উপাদান বেছে নিন (ক্লিক)</b><label>ফন্ট সাইজ</label><input type="range" id="fz" min="1.5" max="14" step=".1" disabled></div>
+ </div>
+ <div class="tab" id="t4">
+  <label>ভোট কেন্দ্র</label><input type="text" id="center"><label>ভোটার এলাকা</label><input type="text" id="area"><label>ওয়ার্ড নং</label><input type="text" id="ward">
+  <label>পুরুষ তালিকা (PDF)</label><input type="file" id="pm" accept="application/pdf">
+  <label>মহিলা তালিকা (PDF)</label><input type="file" id="pf" accept="application/pdf">
+  <label>PDF না পড়লে লেখা paste করুন</label><textarea id="paste" rows="3"></textarea>
+  <div class="row"><button class="btn g" id="goPaste">Paste থেকে</button><button class="btn g" id="demo">Demo</button></div>
+  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="blank"> ভোটারের তথ্য খালি রাখুন (হাতে লেখার জন্য)</label>
+  <div id="st">কোনো তালিকা লোড হয়নি</div>
+ </div>
+ <div class="tab" id="t5">
+  <label>পেজ ওরিয়েন্টেশন</label><div class="seg" id="oriSeg"><button class="on" data-v="portrait">Portrait</button><button data-v="landscape">Landscape</button></div>
+  <label>প্রতি A4 পেজে স্লিপ</label><div class="seg" id="perSeg"><button data-v="4" class="on">৪</button><button data-v="6">৬</button><button data-v="8">৮</button><button data-v="10">১০</button></div>
+  <label>স্লিপের অনুপাত (চওড়া ÷ লম্বা): <span id="arv"></span></label><input type="range" id="ar" min=".6" max="2.2" step=".01">
+  <div class="hint">অনুপাত বদলালে স্লিপ ছোট-বড় না হয়ে আকৃতি বদলায়; পরে উপাদান আবার সাজাতে পারেন।</div>
+ </div>
+</div></aside>
+<main>
+ <div class="c"><h3>লাইভ এডিটর <span class="hint">— টেনে সরান, নীল কোণা টেনে সাইজ করুন</span></h3>
+  <div class="stagewrap"><div id="stage"></div></div>
+  <button class="btn ok" id="gen" style="width:100%;margin-top:10px">✔ কনফার্ম ও সব স্লিপ তৈরি করুন</button>
+ </div>
+ <div class="c"><h3>স্লিপ ব্রাউজার <span class="hint" id="cnt"></span></h3>
+  <div class="nav"><button class="btn g" id="prev">‹</button><input type="range" id="sl" min="1" max="1" value="1"><button class="btn g" id="next">›</button><input type="number" id="jump" min="1" value="1" style="width:80px;margin:0"></div>
+  <input type="text" id="q" placeholder="🔍 নাম / ভোটার নং / পিতার নামে খুঁজুন" style="margin-top:8px">
+  <div class="res" id="res" hidden></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="dl">⬇ এই স্লিপ (PNG)</button><button class="btn" id="print">🖨 সব স্লিপ Print / PDF</button></div>
+ </div>
+</main>
+</div>
+<div id="prt"></div>
+<script>
+const $=id=>document.getElementById(id);
+const NM={hdr:'উপরের লেখা',elec:'নির্বাচনী লাইন',photo:'ছবি',pos:'পদবী',name:'প্রার্থীর নাম',symbol:'মার্কা',slogan:'স্লোগান',info:'ভোটার তথ্য',foot:'ফুটার'};
+const DEF={hdr:[20,1,60,6],elec:[2,8,96,12],photo:[2,2,30,40],pos:[2,22,30,8],name:[2,30,96,12],symbol:[70,2,28,28],slogan:[2,50,96,12],info:[2,50,96,45],foot:[2,95,96,4]};
+const CL={photo:'#94a3b8',name:'#111827',symbol:'#f59e0b',info:'#cbd5e1',elec:'#a5b4fc',pos:'#6ee7b7',hdr:'#d1d5db',slogan:'#fca5a5',foot:'#d1d5db'};
+const T={
+1:{n:'এমপি ক্লাসিক',ar:1.55,ac:'#111111',ns:'bar',sh:'rect',is:'lines',nf:5,fi:2.7,L:{hdr:[18,1,56,6],elec:[2,8,66,14],pos:[2,24,28,8],name:[2,33,66,13],info:[2,48,66,45],foot:[2,94,66,5],photo:[69,2,29,60],symbol:[69,64,29,34]}},
+2:{n:'চেয়ারম্যান গোল',ar:.84,ac:'#111111',ns:'bar',sh:'circle',is:'rows',nf:7,fi:3.4,L:{photo:[2,2,38,34],elec:[41,2,57,14],pos:[41,18,34,10],symbol:[76,14,22,22],name:[2,38,96,10],slogan:[2,50,96,12],info:[2,64,96,34]}},
+3:{n:'মেয়র / কাউন্সিলর',ar:1.25,ac:'#3b1f8f',ns:'plain',sh:'rect',is:'rows',nf:6,fi:3.6,L:{photo:[2,2,26,40],name:[30,3,68,14],pos:[30,18,68,8],symbol:[2,46,26,40],info:[30,29,68,69]}},
+4:{n:'ফটো বাম',ar:1.5,ac:'#0b6b3a',ns:'plain',sh:'rect',is:'lines',nf:5.5,fi:2.8,L:{photo:[2,2,30,56],hdr:[34,1,64,6],elec:[34,8,64,14],pos:[34,24,30,8],name:[34,34,64,11],info:[34,47,64,51],symbol:[2,60,30,38]}},
+5:{n:'সেন্টার গোল',ar:.9,ac:'#b3121f',ns:'bar',sh:'circle',is:'lines',nf:6.5,fi:3,L:{hdr:[20,1,60,6],photo:[34,8,32,28],elec:[2,37,96,10],pos:[30,48,40,6],name:[2,55,96,9],info:[2,66,70,32],symbol:[74,66,24,32]}},
+6:{n:'ব্যান্ড কালার',ar:1.5,ac:'#1d4ed8',ns:'bar',sh:'rect',is:'lines',nf:8,fi:3,L:{name:[0,0,100,16],photo:[2,18,28,46],elec:[32,18,66,12],pos:[32,31,40,8],symbol:[74,32,24,30],info:[32,42,66,56],slogan:[2,66,28,32]}},
+7:{n:'কম্প্যাক্ট',ar:1.9,ac:'#333333',ns:'plain',sh:'rect',is:'lines',nf:5,fi:2.2,L:{photo:[1,2,20,46],name:[23,2,52,14],symbol:[77,2,22,30],pos:[23,17,52,8],info:[1,50,98,48]}},
+8:{n:'ছবি + মার্কা',ar:.72,ac:'#0f766e',ns:'bar',sh:'rect',is:'lines',nf:6.5,fi:3.4,L:{hdr:[2,1,96,6],photo:[2,9,46,31],symbol:[52,9,46,31],elec:[2,42,96,10],name:[2,54,96,9],info:[2,65,96,33]}}
+};
+const D={hdr:'আল্লাহ সর্বশক্তিমান',elec:'আসন্ন নির্বাচনে জনতার মনোনীত',pos:'পদপ্রার্থী',name:'মোঃ প্রার্থীর নাম-কে',slogan:'মার্কায় ভোট দিয়ে\nসেবার সুযোগ দিন',foot:'নির্বাচনের তারিখ: ০০/০০/০০০০'};
+const S={tpl:1,ori:'portrait',per:4,img:{},txt:{...D},center:'',area:'',ward:'',blank:false,fz:{},ac:'#111',ns:'bar',sh:'rect',is:'lines',ar:1.55,sel:null};
+let L={},voters=[],idx=0,gen=false;
+try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const tx=k=>esc(S.txt[k]).replace(/\n/g,'<br>');
+const SAMPLE={sl:'০০১',name:'ভোটারের নাম',no:'০০০০০০০০০০০০০',father:'পিতার নাম',mother:'মাতার নাম',job:'পেশা',dob:'০১/০১/১৯৮০',addr:'ঠিকানা'};
+const cur=()=>voters[idx]||SAMPLE;
+const fs=k=>`font-size:calc(${S.fz[k]}*var(--u))`;
+function infoH(v){const b=S.blank,g=x=>b?'':esc(x);
+ if(S.is==='rows'){const R=[['ভোটারের নাম',v.name],['ভোটার নং',v.no],['পিতা/স্বামীর নাম',v.father],['মাতা',v.mother],['পেশা',v.job],['ভোট কেন্দ্র',S.center]];
+  return `<div class="info rows" style="${fs('info')}"><div class="pill">ভোটারের স্লিপ</div>${R.map(([a,c])=>`<div class="rw"><span>${a} :</span><em>${g(c)}</em></div>`).join('')}</div>`}
+ return `<div class="info" style="${fs('info')}"><div class="h">ভোট কেন্দ্র: ${esc(S.center||'—')}<br>এলাকা: ${esc(S.area||'—')} &nbsp; ওয়ার্ড: ${esc(S.ward||'—')}</div><b>${g(v.sl)}${v.sl&&!b?'. ':''}নাম:</b> ${g(v.name)}<br><b>ভোটার নং:</b> ${g(v.no)}<br><b>পিতা:</b> ${g(v.father)}<br><b>মাতা:</b> ${g(v.mother)}<br><b>পেশা:</b> ${g(v.job)}, <b>জন্ম:</b> ${g(v.dob)}<br><b>ঠিকানা:</b> ${g(v.addr)}</div>`}
+function slip(v,u,ed,sz){
+ const im=(k,fit,lb)=>S.img[k]?`<img src="${S.img[k]}" style="object-fit:${fit}">`:(ed?`<div class="ph">${lb}</div>`:'');
+ const C={hdr:()=>`<div class="pillb" style="${fs('hdr')}">${tx('hdr')}</div>`,elec:()=>`<div class="tx" style="${fs('elec')}">${tx('elec')}</div>`,
+  pos:()=>`<div class="badge" style="${fs('pos')}">${tx('pos')}</div>`,
+  name:()=>S.img.name?im('name','contain'):`<div class="nm ${S.ns}" style="${fs('name')}">${tx('name')}</div>`,
+  slogan:()=>`<div class="slg" style="${fs('slogan')}">${tx('slogan')}</div>`,foot:()=>`<div class="tx sm" style="${fs('foot')}">${tx('foot')}</div>`,
+  photo:()=>im('photo','cover','প্রার্থীর ছবি'),symbol:()=>im('symbol','contain','মার্কা'),info:()=>infoH(v)};
+ return `<div class="slip" style="--u:${u};--ac:${S.ac};${sz}">`+Object.keys(NM).filter(k=>L[k]).map(k=>{const a=L[k];
+  return `<div class="el${k==='photo'&&S.sh==='circle'?' circ':''}${S.sel===k?' sel':''}" data-k="${k}" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%">${C[k]()}${ed?'<i class="rz"></i>':''}</div>`}).join('')+'</div>'}
+function stage(){const g=S.ar>=1?560:Math.round(620*S.ar),s=$('stage');s.style.width=g+'px';s.style.height=(g/S.ar)+'px';
+ s.innerHTML=slip(cur(),(g/100)+'px',true,'width:100%;height:100%');$('pg').textContent=`@page{size:A4 ${S.ori};margin:0}`}
+function setSeg(id,v){[...$(id).children].forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
+function seg(id,cb){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;setSeg(id,b.dataset.v);cb(b.dataset.v);stage()}}
+seg('oriSeg',v=>S.ori=v);seg('perSeg',v=>S.per=+v);seg('shSeg',v=>S.sh=v);seg('nsSeg',v=>S.ns=v);seg('isSeg',v=>S.is=v);
+function sync(){setSeg('shSeg',S.sh);setSeg('nsSeg',S.ns);setSeg('isSeg',S.is);$('ac').value=S.ac;$('ar').value=S.ar;$('arv').textContent=(+S.ar).toFixed(2);
+ $('layers').innerHTML=Object.keys(NM).map(k=>`<label><input type="checkbox" data-k="${k}" ${L[k]?'checked':''}>${NM[k]}</label>`).join('');
+ [...$('tpls').children].forEach(b=>b.classList.toggle('on',b.dataset.v==S.tpl));pick(S.sel)}
+function apply(i,noLoad){const t=T[i];S.tpl=i;L=JSON.parse(JSON.stringify(t.L));S.ac=t.ac;S.ns=t.ns;S.sh=t.sh;S.is=t.is;S.ar=t.ar;S.sel=null;
+ S.fz={hdr:3.2,elec:3.8,pos:3.8,name:t.nf,slogan:4.2,foot:2.6,info:t.fi};
+ if(!noLoad)try{const s=JSON.parse(localStorage.getItem('vs3_'+i)||'null');if(s){L=s.L;S.fz=s.fz;S.ac=s.ac;S.ns=s.ns;S.sh=s.sh;S.is=s.is;S.ar=s.ar}}catch(e){}
+ sync();stage()}
+$('tpls').innerHTML=Object.entries(T).map(([i,t])=>`<button data-v="${i}"><div class="th" style="aspect-ratio:${t.ar}">${Object.entries(t.L).map(([k,a])=>`<b style="left:${a[0]}%;top:${a[1]}%;width:${a[2]}%;height:${a[3]}%;background:${CL[k]}"></b>`).join('')}</div>${i}. ${t.n}</button>`).join('');
+$('tpls').onclick=e=>{const b=e.target.closest('button');if(b)apply(+b.dataset.v)};
+$('save').onclick=()=>{try{localStorage.setItem('vs3_'+S.tpl,JSON.stringify({L,fz:S.fz,ac:S.ac,ns:S.ns,sh:S.sh,is:S.is,ar:S.ar}));$('save').textContent='✔ সেভ হয়েছে'}catch(e){$('save').textContent='সেভ করা যায়নি'}setTimeout(()=>$('save').textContent='💾 লেআউট সেভ',1500)};
+$('reset').onclick=()=>apply(S.tpl,true);
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t))};
+$('txtf').innerHTML=Object.keys(D).map(k=>`<label>${NM[k]}</label><textarea data-k="${k}" rows="${k==='elec'||k==='slogan'?2:1}">${D[k]}</textarea>`).join('');
+$('txtf').oninput=e=>{S.txt[e.target.dataset.k]=e.target.value;stage()};
+$('layers').onchange=e=>{const k=e.target.dataset.k;if(e.target.checked)L[k]=DEF[k].slice();else delete L[k];stage()};
+function pick(k){S.sel=k&&L[k]?k:null;$('selNm').textContent=S.sel?'নির্বাচিত: '+NM[S.sel]:'উপাদান বেছে নিন (ক্লিক)';const ok=S.sel&&S.fz[S.sel];$('fz').disabled=!ok;if(ok)$('fz').value=S.fz[S.sel];
+ document.querySelectorAll('#stage .el').forEach(x=>x.classList.toggle('sel',x.dataset.k===S.sel))}
+$('fz').oninput=e=>{S.fz[S.sel]=+e.target.value;stage()};
+$('ac').oninput=e=>{S.ac=e.target.value;stage()};
+$('ar').oninput=e=>{S.ar=+e.target.value;$('arv').textContent=S.ar.toFixed(2);stage()};
+['center','area','ward'].forEach(i=>$(i).oninput=e=>{S[i]=e.target.value;stage()});
+$('blank').onchange=e=>{S.blank=e.target.checked;stage()};
+[['fPhoto','photo'],['fSym','symbol'],['fName','name']].forEach(([i,k])=>$(i).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.img[k]=r.result;stage()};r.readAsDataURL(f)});
+$('stage').onpointerdown=e=>{const el=e.target.closest('.el');if(!el)return;e.preventDefault();
+ const k=el.dataset.k,isR=e.target.classList.contains('rz'),R=$('stage').getBoundingClientRect(),s=L[k].slice(),sx=e.clientX,sy=e.clientY;pick(k);
+ const mv=ev=>{const dx=(ev.clientX-sx)/R.width*100,dy=(ev.clientY-sy)/R.height*100;
+  if(isR){L[k][2]=Math.min(100-s[0],Math.max(5,s[2]+dx));L[k][3]=Math.min(100-s[1],Math.max(3,s[3]+dy))}
+  else{L[k][0]=Math.min(100-s[2],Math.max(0,s[0]+dx));L[k][1]=Math.min(100-s[3],Math.max(0,s[1]+dy))}
+  el.style.left=L[k][0]+'%';el.style.top=L[k][1]+'%';el.style.width=L[k][2]+'%';el.style.height=L[k][3]+'%'};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+function parse(txt){txt=txt.replace(/\s+/g,' ');
+ const re=/(?:([০-৯0-9]+)\s*[.।]\s*)?নাম\s*[:ঃ]\s*(.*?)\s*ভোটার\s*নং\s*[:ঃ]\s*([০-৯0-9]+)\s*পিতা\s*[:ঃ]\s*(.*?)\s*মাতা\s*[:ঃ]\s*(.*?)\s*পেশা\s*[:ঃ]\s*(.*?)[,،]?\s*জন্ম\s*তারিখ\s*[:ঃ]\s*([০-৯0-9\/\-]+)\s*ঠিকানা\s*[:ঃ]\s*(.*?)(?=\s*(?:[০-৯0-9]+\s*[.।]\s*)?নাম\s*[:ঃ]|$)/g;
+ const o=[];let m;while((m=re.exec(txt)))o.push({sl:m[1]||'',name:m[2],no:m[3],father:m[4],mother:m[5],job:m[6],dob:m[7],addr:m[8].trim()});return o}
+async function readPdf(f){const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';for(let i=1;i<=p.numPages;i++){const c=await(await p.getPage(i)).getTextContent();t+=' '+c.items.map(x=>x.str).join(' ')}return t}
+function added(v,l){if(!v.length){$('st').textContent=l+': কোনো ভোটার পাওয়া যায়নি (PDF scan/ফন্ট সমস্যা)। paste অপশন ব্যবহার করুন।';return}
+ voters=voters.concat(v);gen=false;idx=0;$('st').textContent=l+': '+v.length+' জন। মোট: '+voters.length+' (এখনো কনফার্ম হয়নি)';lock();stage()}
+async function loadPdf(f,l){if(!f)return;$('st').textContent=l+' পড়া হচ্ছে...';try{added(parse(await readPdf(f)),l)}catch(e){$('st').textContent='PDF সমস্যা: '+e.message}}
+$('pm').onchange=e=>loadPdf(e.target.files[0],'পুরুষ');$('pf').onchange=e=>loadPdf(e.target.files[0],'মহিলা');
+$('goPaste').onclick=()=>added(parse($('paste').value),'Paste');
+$('demo').onclick=()=>{voters=['শ্রী সঞ্জীবন বাবু','মোঃ হুসেন','আয়েশা বেগম','রহিম উদ্দিন','ফাতেমা খাতুন'].map((x,i)=>({sl:'০০'+(i+1),name:x,no:'১৯২৯৫০০০০০'+(i+10),father:'আব্দুল করিম',mother:'রহিমা খাতুন',job:'কৃষক',dob:'০১/০৮/১৯৮৮',addr:'বড়কান্দা, কুমিল্লা'}));gen=false;idx=0;$('st').textContent='Demo ডাটা (৫ জন)';lock();stage()};
+function lock(){['sl','q','dl','print','prev','next','jump'].forEach(i=>$(i).disabled=!gen);$('cnt').textContent=gen?`মোট ${voters.length} টি স্লিপ`:'কনফার্ম করলে চালু হবে';
+ $('sl').max=Math.max(1,voters.length);$('sl').value=idx+1;$('jump').value=idx+1;$('jump').max=voters.length}
+$('gen').onclick=()=>{if(!voters.length){$('st').textContent='আগে ভোটার তালিকা দিন (ভোটার ট্যাব)';return}gen=true;idx=0;$('st').textContent='✔ '+voters.length+' টি স্লিপ তৈরি হয়েছে';lock();stage()};
+const go=i=>{if(!gen)return;idx=Math.min(voters.length-1,Math.max(0,i));lock();stage()};
+$('sl').oninput=e=>go(+e.target.value-1);$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);$('jump').onchange=e=>go(+e.target.value-1);
+const bn='০১২৩৪৫৬৭৮৯',nm=s=>String(s).replace(/[0-9]/g,d=>bn[d]);
+$('q').oninput=e=>{const q=nm(e.target.value.trim()),R=$('res');if(!q){R.hidden=true;return}const h=[];
+ for(let i=0;i<voters.length&&h.length<40;i++){const v=voters[i];if((v.name+v.no+v.father+v.mother).includes(q))h.push(i)}
+ R.hidden=false;R.innerHTML=h.length?h.map(i=>`<div data-i="${i}">${esc(voters[i].name)} · ${esc(voters[i].no)} · পিতা: ${esc(voters[i].father)}</div>`).join(''):'<div>পাওয়া যায়নি</div>'};
+$('res').onclick=e=>{const d=e.target.closest('[data-i]');if(d){go(+d.dataset.i);$('res').hidden=true}};
+$('dl').onclick=async()=>{const el=$('stage');el.classList.add('cap');try{const c=await html2canvas(el,{scale:3,backgroundColor:'#fff',useCORS:true});const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='slip-'+cur().no+'.png';a.click()}catch(e){$('st').textContent='ডাউনলোড সমস্যা: '+e.message}el.classList.remove('cap')};
+$('print').onclick=()=>{const l=S.ori==='landscape',W=l?297:210,H=l?210:297,n=S.per,c=l?Math.ceil(n/2):2,r=Math.ceil(n/c),g=3;
+ const cw=(W-12-g*(c-1))/c,ch=(H-12-g*(r-1))/r,w=Math.min(cw,ch*S.ar),h=w/S.ar,u=(w/100)+'mm',sz=`width:${w}mm;height:${h}mm;place-self:center`;let o='';
+ for(let i=0;i<voters.length;i+=n)o+=`<div class="sheet" style="--w:${W}mm;--h:${H}mm;--c:${c};--r:${r}">`+voters.slice(i,i+n).map(v=>slip(v,u,false,sz)).join('')+'</div>';
+ $('prt').innerHTML=o;setTimeout(()=>window.print(),300)};
+apply(1,true);lock();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "ভোটার স্লিপ ও নির্বাচনী প্রচার স্টুডিও",
+  "description": "চেয়ারম্যান, মেম্বার, মেয়র ও সংসদ নির্বাচনের জন্য অটোমেটিক ভোটার লিস্ট পার্সিং, স্লিপ ডিজাইন ও ব্যাচ প্রিন্ট সিস্টেম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
